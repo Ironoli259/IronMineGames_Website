@@ -8,6 +8,7 @@ It's plain HTML and CSS with a little inline JavaScript: no build step and no de
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The page: SEO and social meta tags, structured data, all sections, inline JS |
+| `privacy.html` | Privacy policy covering the website and the upcoming Android app. It uses the same `styles.css` |
 | `styles.css` | All styles. Design tokens are at the top; responsive breakpoints are near the end |
 | `app-ads.txt` | AdMob / IAB authorized-sellers file. **Add your publisher ID before launch** |
 | `CNAME` | Tells GitHub Pages to serve the site on `ironminegames.com` |
@@ -24,8 +25,9 @@ It's plain HTML and CSS with a little inline JavaScript: no build step and no de
       "not configured yet" notice instead of submitting.
 - [ ] **app-ads.txt:** uncomment the `google.com, pub-…` line and put in your AdMob publisher ID.
 - [ ] **Contact email:** replace `contact@ironminegames.com` in the footer if you use a different address.
-- [ ] **Privacy policy:** the footer links to `privacy.html`, which doesn't exist yet. Google Play
-      and AdMob both require a privacy policy URL.
+- [ ] **Privacy policy:** in `privacy.html`, finish every block marked "To be finalized" (form
+      provider, AdMob/consent setup, crash-reporting provider, age rating) before the Google Play
+      launch. Use `https://ironminegames.com/privacy.html` as the privacy policy URL in the Play Console.
 - [ ] When the Play Store listing is live, turn the "Coming to Google Play" badge into a link
       (there's a comment next to it in `index.html`).
 

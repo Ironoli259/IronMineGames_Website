@@ -18,7 +18,8 @@
      13. Footer
      14. Scroll reveal
      15. Responsive breakpoints (mobile-first, up to 2K/4K)
-     16. Reduced motion & print
+     16. Legal pages (privacy.html)
+     17. Reduced motion & print
    ========================================================================== */
 
 
@@ -89,7 +90,7 @@ body {
   color: var(--parchment);
   font-family: var(--font-body);
   font-size: 1.1875rem;                  /* Cormorant runs small: 19px base */
-  font-weight: 500;
+  font-weight: 600;                      /* Cormorant's 500 strokes get thin on 1080p panels */
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -734,11 +735,22 @@ html:not(.js) .nav__link { padding: 0.5rem 0; font-size: 0.7rem; }
 .pillar__text {
   color: var(--parchment-soft);
   font-size: 1.12rem;
+  font-weight: 600;
   line-height: 1.6;
   text-wrap: pretty;
 }
 
-/* Google Play badge + learn more */
+/* Google Play badge + learn more / community links */
+.game__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+}
+.link-arrow--muted { color: var(--parchment-soft); }
+.link-arrow--muted:hover { color: var(--gold-warm); }
+
 .game__actions {
   display: flex;
   flex-wrap: wrap;
@@ -870,7 +882,7 @@ html:not(.js) .nav__link { padding: 0.5rem 0; font-size: 0.7rem; }
   color: var(--parchment);
   font-family: var(--font-body);
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
 }
 .signup__input::placeholder { color: var(--parchment-mute); opacity: 0.85; }
@@ -960,6 +972,12 @@ html:not(.js) .nav__link { padding: 0.5rem 0; font-size: 0.7rem; }
   max-width: 30rem;
   font-size: 1.08rem;
   color: var(--parchment-soft);
+}
+
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
 }
 
 .footer__label {
@@ -1076,7 +1094,7 @@ html:not(.js) .nav__link { padding: 0.5rem 0; font-size: 0.7rem; }
 @media (min-width: 680px) {
   .pillars { grid-template-columns: repeat(2, 1fr); }
   .footer__top { grid-template-columns: 1fr auto; align-items: center; }
-  .footer__contact { text-align: right; }
+  .footer__contact { justify-content: flex-end; text-align: right; }
   .footer__bottom { flex-direction: row; justify-content: space-between; text-align: left; }
 }
 
@@ -1155,7 +1173,122 @@ html:not(.js) .nav__link { padding: 0.5rem 0; font-size: 0.7rem; }
 
 
 /* ==========================================================================
-   16. REDUCED MOTION & PRINT
+   16. LEGAL PAGES (privacy.html)
+   ========================================================================== */
+.site-header--solid {
+  background-color: rgba(14, 12, 10, 0.92);
+  border-bottom-color: rgba(212, 175, 55, 0.18);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--parchment-soft);
+  white-space: nowrap;
+}
+.back-link span { transition: transform var(--t-fast); }
+.back-link:hover { color: var(--gold-warm); }
+.back-link:hover span { transform: translateX(-4px); }
+
+.legal {
+  padding-block: calc(var(--header-h) + clamp(3rem, 7vw, 6rem)) var(--section-y);
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 0%, rgba(229, 144, 36, 0.07), transparent 70%),
+    var(--iron-950);
+}
+
+.legal__inner { max-width: 50rem; margin-inline: auto; }
+
+.legal__head { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.legal__meta { color: var(--parchment-mute); font-size: 1.05rem; }
+
+.legal__toc {
+  margin: 2rem 0 3rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--line);
+  background: rgba(33, 28, 23, 0.55);
+}
+.legal__toc ol { list-style: none; display: grid; gap: 0.35rem; }
+.legal__toc a { color: var(--gold-warm); }
+.legal__toc a:hover { color: var(--parchment); }
+
+.legal__part {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.legal h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+.legal h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  margin: 2rem 0 0.75rem;
+}
+.legal p,
+.legal li { color: var(--parchment-soft); }
+.legal p + p { margin-top: 1rem; }
+.legal ul {
+  list-style: none;
+  margin: 0.75rem 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.legal ul li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.legal ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.legal strong { color: var(--parchment); }
+.legal a:not(.btn) {
+  color: var(--gold-warm);
+  border-bottom: 1px solid var(--line);
+}
+.legal a:not(.btn):hover { color: var(--parchment); border-bottom-color: var(--gold-warm); }
+
+/* "To be finalized" callout */
+.legal__note {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--amber);
+  background: rgba(229, 144, 36, 0.08);
+  color: var(--parchment);
+  font-size: 1.05rem;
+}
+.legal__note strong { color: var(--gold-warm); }
+
+.legal__back { margin-top: clamp(3rem, 6vw, 4.5rem); text-align: center; }
+
+
+/* ==========================================================================
+   17. REDUCED MOTION & PRINT
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
