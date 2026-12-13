@@ -1,0 +1,36 @@
+# ============================================================================
+# app-ads.txt — IronMine Game Studio (ironminegames.com)
+# ============================================================================
+#
+# WHAT THIS FILE IS
+#   app-ads.txt ("Authorized Sellers for Apps", IAB Tech Lab) lets ad networks
+#   verify that ad inventory in our apps is sold only by sellers we authorize.
+#   AdMob checks this file before serving ads at full rate; without a valid
+#   entry, ad serving can be limited.
+#
+# REQUIREMENTS
+#   1. Must live at the ROOT of the developer website domain:
+#        https://ironminegames.com/app-ads.txt
+#   2. That exact domain must be entered as the "Website" in the Google Play
+#      Console store listing for Heirs & Embers (Store presence > Store settings
+#      > Contact details).
+#   3. Served as plain text (GitHub Pages does this automatically).
+#   4. AdMob crawls it periodically; verification can take 24+ hours after
+#      publishing. Check status in AdMob > Apps > View all apps > app-ads.txt.
+#
+# HOW TO ACTIVATE
+#   1. In AdMob, open Apps > View all apps > "app-ads.txt" tab > "How to set up
+#      app-ads.txt" and copy the line it gives you.
+#   2. Replace the placeholder line below with it (or remove the leading "# "
+#      and put your publisher ID in place of pub-0000000000000000).
+#   3. Commit, push, and confirm https://ironminegames.com/app-ads.txt loads.
+#
+# FORMAT (one seller per line, comma-separated):
+#   <ad system domain>, <publisher account ID>, <DIRECT|RESELLER>, <cert authority ID>
+#   f08c47fec0942fa0 is Google's Trustworthy Accountability Group (TAG) ID.
+#
+# Lines starting with "#" are comments and are ignored by crawlers.
+# Add further lines here if you later use ad mediation partners.
+# ============================================================================
+
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  IronMine Game Studio — ironminegames.com
+  Landing page for the debut title "Heirs & Embers".
+
+  Structure
+    1. <head>        SEO, social cards, favicons, fonts, structured data
+    2. Header        Sticky navigation + mobile menu toggle + beta badge
+    3. Hero          Forge background, headline, primary call to action
+    4. Game          "Heirs & Embers" spotlight with four pillars
+    5. About         Studio introduction with the IronMine crest
+    6. Beta          Closed-beta email sign-up (Formspree / Buttondown)
+    7. Footer        Branding, links, contact, copyright
+    8. Script        Small progressive-enhancement JS (no dependencies)
+
+  Everything works without JavaScript: the JS only adds the mobile menu,
+  scroll-reveal animations, and inline (no page reload) form submission.
+  ==========================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Flag JS support before first paint so reveal animations never hide content for no-JS visitors -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- ===== Primary SEO ===== -->
+  <title>IronMine Game Studio — Heirs &amp; Embers | Medieval Fantasy Life Simulator</title>
+  <meta name="description" content="IronMine Game Studio crafts replayable, choice-driven medieval fantasy worlds. Heirs &amp; Embers, a medieval fantasy life simulator, is coming to Android in 2027. Join the closed beta.">
+  <meta name="keywords" content="Heirs and Embers, IronMine Game Studio, medieval fantasy, life simulator, dynasty game, Android game, indie game, closed beta">
+  <meta name="author" content="IronMine Game Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ironminegames.com/">
+  <meta name="theme-color" content="#0e0c0a">
+  <meta name="color-scheme" content="dark">
+
+  <!-- ===== Open Graph (Facebook, Discord, LinkedIn, Slack…) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IronMine Game Studio">
+  <meta property="og:url" content="https://ironminegames.com/">
+  <meta property="og:title" content="Heirs &amp; Embers — A Medieval Fantasy Life Simulator">
+  <meta property="og:description" content="Live an entire life in a living medieval fantasy world. Every choice shapes your dynasty. Coming to Android in 2027.">
+  <meta property="og:image" content="https://ironminegames.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A blacksmith hammering a glowing blade on an anvil in a stone forge">
+  <meta property="og:locale" content="en_US">
+
+  <!-- ===== Twitter / X card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Heirs &amp; Embers — A Medieval Fantasy Life Simulator">
+  <meta name="twitter:description" content="Replayable, choice-driven fantasy worlds — forged one life at a time. Coming to Android in 2027.">
+  <meta name="twitter:image" content="https://ironminegames.com/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="A blacksmith hammering a glowing blade on an anvil in a stone forge">
+
+  <!-- ===== Favicons (crest) ===== -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/jpeg" href="assets/logo-emblem.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- ===== Performance hints ===== -->
+  <link rel="preload" as="image" href="assets/hero-bg.jpg"
+        imagesrcset="assets/hero-bg-mobile.jpg 1280w, assets/hero-bg.jpg 2560w" imagesizes="100vw">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- ===== Fonts: Cinzel (display) + Cormorant Garamond (body) ===== -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ===== Structured data (helps search engines understand the studio & game) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ironminegames.com/#studio",
+        "name": "IronMine Game Studio",
+        "url": "https://ironminegames.com/",
+        "logo": "https://ironminegames.com/assets/logo-emblem.jpg",
+        "description": "Crafting grounded, story-driven medieval fantasy mobile games — one life at a time."
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Heirs & Embers",
+        "description": "A medieval fantasy life simulator. Live an entire life in a living medieval fantasy world. Every choice shapes your dynasty, your legacy, and the world your descendants inherit.",
+        "genre": ["Life simulation", "Fantasy", "Role-playing"],
+        "gamePlatform": "Android",
+        "operatingSystem": "Android",
+        "applicationCategory": "Game",
+        "author": { "@id": "https://ironminegames.com/#studio" },
+        "publisher": { "@id": "https://ironminegames.com/#studio" },
+        "image": "https://ironminegames.com/assets/og-image.jpg"
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Keyboard / screen-reader users can jump straight past the navigation -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================================================================
+       Inline SVG sprite: icons reused across the page via <use href="#…">
+       ====================================================================== -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <!-- Four-point ornamental star -->
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/>
+    </symbol>
+    <!-- Anvil -->
+    <symbol id="i-anvil" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2 6.5h14.5v2.2c0 2-1.6 3.6-3.6 3.6h-.6l1.4 3.7h2.1v2.2H5.2V16h2.1l1.4-3.7C6.1 12.1 4 10.4 3.4 8.2H2zm14.5.4c2.6 0 4.8.6 5.5 1.7-1.6.6-3.6.6-5.5.1z"/>
+    </symbol>
+    <!-- Play-store style triangle, outlined -->
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 2.8v18.4L20.5 12z"/>
+        <path d="M5 2.8l10.2 12M5 21.2l10.2-12"/>
+      </g>
+    </symbol>
+    <!-- Down chevron -->
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ======================================================================
+       1. HEADER / NAVIGATION
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="IronMine Game Studio — back to top">
+        <svg class="brand__icon" aria-hidden="true"><use href="#i-anvil"/></svg>
+        <span class="brand__name">IronMine <span class="brand__sub">Game Studio</span></span>
+      </a>
+
+      <div class="nav__right">
+        <ul class="nav__menu" id="nav-menu">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#heirs-and-embers">Heirs &amp; Embers</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+
+        <a class="badge" href="#beta" title="Join the closed beta">
+          <svg class="badge__star" aria-hidden="true"><use href="#i-star"/></svg>
+          Closed Beta <span class="badge__sep" aria-hidden="true">·</span> 2027
+        </a>
+
+        <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+          <span class="visually-hidden">Open menu</span>
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================================================================
+         2. HERO
+         The <picture> loads a 1280px image on phones and 2560px on desktop.
+         Overlay + vignette layers keep the headline legible.
+         ==================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <picture class="hero__media">
+        <source media="(max-width: 900px)" srcset="assets/hero-bg-mobile.jpg">
+        <img src="assets/hero-bg.jpg" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- Drifting embers (decorative, disabled for reduced-motion users) -->
+      <div class="embers" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="hero__content container">
+        <p class="eyebrow eyebrow--flanked">
+          <svg aria-hidden="true"><use href="#i-star"/></svg>
+          IronMine Game Studio
+          <svg aria-hidden="true"><use href="#i-star"/></svg>
+        </p>
+
+        <h1 class="hero__title" id="hero-title">
+          Replayable, choice-driven fantasy worlds&nbsp;—
+          <span class="hero__title-accent">forged one life at a time.</span>
+        </h1>
+
+        <a class="btn btn--primary" href="#heirs-and-embers">Explore Heirs &amp; Embers</a>
+      </div>
+
+      <a class="hero__scroll" href="#heirs-and-embers" aria-label="Scroll to Heirs &amp; Embers">
+        <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         3. GAME SPOTLIGHT — HEIRS & EMBERS
+         ==================================================================== -->
+    <section class="section game" id="heirs-and-embers" aria-labelledby="game-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Debut Title</p>
+          <h2 class="section-title section-title--xl" id="game-title">Heirs &amp; Embers</h2>
+
+          <div class="divider" aria-hidden="true">
+            <svg><use href="#i-star"/></svg>
+          </div>
+
+          <p class="subtitle">A Medieval Fantasy Life Simulator — Coming to Android in 2027</p>
+          <p class="lead">
+            Live an entire life in a living medieval fantasy world. Every choice shapes your dynasty,
+            your legacy, and the world your descendants inherit.
+          </p>
+        </header>
+
+        <!-- Four pillars: 4 columns on wide screens, 2×2 on tablets, stacked on phones -->
+        <ol class="pillars" aria-label="Game pillars">
+          <li class="pillar reveal">
+            <span class="pillar__numeral" aria-hidden="true">I</span>
+            <h3 class="pillar__title">Live a Full Life</h3>
+            <p class="pillar__text">
+              From your first breath to your last, every year matters. Childhood, apprenticeship,
+              marriage, old age — each stage opens new paths and closes others.
+            </p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar__numeral" aria-hidden="true">II</span>
+            <h3 class="pillar__title">Wield Everyday Magic</h3>
+            <p class="pillar__text">
+              Magic isn’t a spectacle here. It’s a trade, a tool, a secret passed down through
+              families — woven into the fabric of ordinary medieval life.
+            </p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar__numeral" aria-hidden="true">III</span>
+            <h3 class="pillar__title">Climb the Feudal Ladder</h3>
+            <p class="pillar__text">
+              Serf, merchant, knight, lord — or something stranger. Navigate regional laws, shifting
+              allegiances, and the brutal arithmetic of feudal power.
+            </p>
+          </li>
+          <li class="pillar reveal">
+            <span class="pillar__numeral" aria-hidden="true">IV</span>
+            <h3 class="pillar__title">Build a Dynasty</h3>
+            <p class="pillar__text">
+              Your story doesn’t end with you. Design your coat of arms, raise your heirs, and watch
+              your choices echo across generations.
+            </p>
+          </li>
+        </ol>
+
+        <div class="game__actions reveal">
+          <!-- Status badge, not a link yet. When the store listing is live, turn this into
+               <a href="https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME">…</a> -->
+          <p class="play-badge">
+            <svg class="play-badge__icon" aria-hidden="true"><use href="#i-play"/></svg>
+            <span class="play-badge__label">Coming to Google Play</span>
+            <span class="play-badge__sep" aria-hidden="true"></span>
+            <span class="play-badge__year">2027</span>
+          </p>
+          <!-- Points to the beta sign-up for now; swap for a dedicated game page later -->
+          <a class="link-arrow" href="#beta">Learn More <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. ABOUT THE STUDIO
+         ==================================================================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__emblem reveal">
+          <img src="assets/logo-emblem.jpg" alt="The IronMine Game Studio crest: an anvil and hammer over crossed pickaxes, framed by Celtic knotwork in iron and gold"
+               width="1024" height="1024" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="about__body reveal">
+          <p class="eyebrow">The Studio</p>
+          <h2 class="section-title" id="about-title">Forged at IronMine</h2>
+          <div class="divider divider--left" aria-hidden="true">
+            <svg><use href="#i-star"/></svg>
+          </div>
+          <p class="lead lead--left">
+            IronMine Game Studio crafts grounded, story-driven medieval fantasy mobile games —
+            one life at a time.
+          </p>
+          <p>
+            We build worlds meant to be lived in again and again: systems that react to your choices,
+            families that remember them, and stories that never play out the same way twice.
+            Every feature is hammered out by hand at a single anvil, by one solo indie developer.
+          </p>
+          <p>
+            <em>Heirs &amp; Embers</em> is our first title, and the closed beta on Android is
+            where it will be tempered. Join us and help shape it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. CLOSED BETA SIGN-UP
+         ==================================================================== -->
+    <section class="section beta" id="beta" aria-labelledby="beta-title">
+      <div class="container">
+        <div class="beta__panel reveal">
+          <p class="eyebrow">Closed Beta</p>
+          <h2 class="section-title" id="beta-title">Join the Closed Beta</h2>
+          <div class="divider" aria-hidden="true">
+            <svg><use href="#i-star"/></svg>
+          </div>
+          <p class="beta__intro">
+            Be among the first to playtest Heirs &amp; Embers on Android.
+            No spam — just updates when it matters.
+          </p>
+
+          <!--
+            SIGN-UP ENDPOINT — replace the action URL with your own:
+              Formspree:  https://formspree.io/f/YOUR_FORM_ID
+              Buttondown: https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME
+            While the placeholder "YOUR_FORM_ID" is present, the script below stops the
+            submission and shows a notice instead of posting to a dead URL.
+          -->
+          <form class="signup" id="beta-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <div class="signup__row">
+              <label class="visually-hidden" for="beta-email">Email address</label>
+              <input class="signup__input" id="beta-email" name="email" type="email"
+                     placeholder="your@email.com" autocomplete="email" inputmode="email"
+                     spellcheck="false" maxlength="254" required
+                     aria-describedby="beta-note beta-status">
+              <button class="btn btn--primary signup__btn" type="submit">Sign Up</button>
+            </div>
+
+            <!-- Tags the submission so you can tell where sign-ups came from -->
+            <input type="hidden" name="_subject" value="Heirs & Embers — closed beta sign-up">
+            <input type="hidden" name="source" value="ironminegames.com landing page">
+
+            <!-- Honeypot: humans never see or fill this; bots usually do (Formspree drops these) -->
+            <div class="signup__trap" aria-hidden="true">
+              <label for="beta-gotcha">Leave this field empty</label>
+              <input id="beta-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="signup__status" id="beta-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="signup__note" id="beta-note">
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+            Android / Google Play beta
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       6. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img class="footer__emblem" src="assets/apple-touch-icon.png" alt="" width="88" height="88" loading="lazy" decoding="async">
+          <div>
+            <p class="footer__name">IronMine Game Studio</p>
+            <p class="footer__tagline">
+              Crafting grounded, story-driven medieval fantasy mobile games — one life at a time.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer__contact">
+          <p class="footer__label">Contact</p>
+          <!-- Replace with the studio's real contact address -->
+          <a class="footer__email" href="mailto:contact@ironminegames.com">contact@ironminegames.com</a>
+        </div>
+      </div>
+
+      <div class="divider divider--wide" aria-hidden="true">
+        <svg><use href="#i-star"/></svg>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#heirs-and-embers">Heirs &amp; Embers</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <!-- Required by Google Play / AdMob: publish privacy.html before launch -->
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__bottom">
+        <p class="footer__note">
+          <svg aria-hidden="true"><use href="#i-anvil"/></svg>
+          Forged with care — solo indie dev
+        </p>
+        <p class="footer__copy">© 2026 IronMine Game Studio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       7. PROGRESSIVE ENHANCEMENT (no dependencies)
+       ====================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    var header = document.getElementById('site-header');
+    var toggle = document.querySelector('.nav__toggle');
+    var menu   = document.getElementById('nav-menu');
+    var toggleLabel = toggle.querySelector('.visually-hidden');
+
+    /* ---- Mobile menu ---------------------------------------------------- */
+    function setMenu(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggleLabel.textContent = open ? 'Close menu' : 'Open menu';
+      header.classList.toggle('is-open', open);
+    }
+    toggle.addEventListener('click', function () {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', function (mq) {
+      if (mq.matches) setMenu(false);
+    });
+
+    /* ---- Header gets a solid backdrop once the page scrolls ------------- */
+    function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 24); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ---- Scroll-reveal -------------------------------------------------- */
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    /* ---- Beta sign-up --------------------------------------------------- */
+    var form   = document.getElementById('beta-form');
+    var email  = document.getElementById('beta-email');
+    var status = document.getElementById('beta-status');
+    var button = form.querySelector('button[type="submit"]');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function say(msg, kind) {
+      status.textContent = msg;
+      status.dataset.state = kind || '';
+    }
+
+    email.addEventListener('input', function () {
+      email.removeAttribute('aria-invalid');
+      if (status.dataset.state === 'error') say('');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = email.value.trim();
+      email.value = value;
+
+      if (!value || !email.checkValidity() || !EMAIL_RE.test(value)) {
+        email.setAttribute('aria-invalid', 'true');
+        say('Please enter a valid email address.', 'error');
+        email.focus();
+        return;
+      }
+
+      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+        say('Sign-ups open soon. The form endpoint has not been configured yet.', 'error');
+        return;
+      }
+
+      button.disabled = true;
+      say('Sending…');
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        say('You’re on the list. Watch your inbox for the call to the forge.', 'success');
+      }).catch(function () {
+        say('Something went wrong. Please try again in a moment.', 'error');
+      }).then(function () {
+        button.disabled = false;
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
